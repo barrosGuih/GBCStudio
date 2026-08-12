@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Galpão Digital — Apps</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            <span>GALPÃO</span>
+            <strong>DIGITAL</strong>
+        </a>
+
+        <nav>
+
+            <a href="index.html">
+                Início
+            </a>
+
+            <a href="jogos.html">
+                Jogos
+            </a>
+
+            <a class="active" href="apps.html">
+                Apps
+            </a>
+
+            <a href="index.html#sobre">
+                Sobre
+            </a>
+
+            <a href="index.html#devlog">
+                Devlog
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <section class="store-header">
+
+        <div class="container">
+
+            <span class="eyebrow">
+                GALPÃO DIGITAL
+            </span>
+
+            <h1>
+                Aplicativos
+            </h1>
+
+            <p>
+                Ferramentas criadas para resolver problemas
+                reais de forma simples.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="store-section">
+
+        <div class="container">
+
+            <div
+                class="store-grid"
+                id="appsGrid"
+            ></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <strong>
+            GALPÃO DIGITAL
+        </strong>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Galpão Digital
+    </div>
+
+</footer>
+
+
+<script src="catalog.js"></script>
+
+<script>
+
+const apps =
+    GAMES.filter(game => game.type === "app");
+
+document.getElementById("appsGrid")
+    .innerHTML = apps.map(game => {
+
+        return `
+            <a
+                class="store-card"
+                href="jogo.html?id=${game.id}"
+            >
+
+                <div
+                    class="store-card-image"
+                    style="
+                    background-image:
+                    url('${game.cover}')
+                    "
+                >
+
+                    <span class="game-status">
+                        ${STATUS_LABEL[game.status]}
+                    </span>
+
+                </div>
+
+                <div class="store-card-content">
+
+                    <h2>
+                        ${game.title}
+                    </h2>
+
+                    <p>
+                        ${game.tagline}
+                    </p>
+
+                    <div class="game-tags">
+
+                        ${game.tags
+                            .map(tag =>
+                                `<span>${tag}</span>`
+                            )
+                            .join("")}
+
+                    </div>
+
+                    <div class="card-meta">
+
+                        <span>
+                            ${PLATFORM_LABEL[game.platform]}
+                        </span>
+
+                        <span>
+                            v${game.version}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+        `;
+
+    }).join("");
+
+</script>
+
+</body>
+</html>

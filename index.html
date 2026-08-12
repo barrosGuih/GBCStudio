@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GBC Studio - official</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            <span>GBC</span>
+            <strong>STUDIO</strong>
+        </a>
+
+        <nav>
+            <a class="active" href="index.html">Início</a>
+            <a href="jogos.html">Jogos</a>
+            <a href="apps.html">Apps</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#devlog">Devlog</a>
+        </nav>
+
+        <div class="header-search">
+            <input
+                type="text"
+                placeholder="buscar..."
+                id="homeSearch"
+            >
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="home-hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <span class="hero-label">
+                GBC STUDIO • Dev solo
+            </span>
+
+            <h1>
+                Jogos e ferramentas
+                feitos pela <span>GBC.</span>
+            </h1>
+
+            <p>
+                Um estúdio de uma pessoa só criando jogos,
+                aplicativos e experiências digitais.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="jogos.html" class="btn btn-primary">
+                    Explorar jogos
+                </a>
+
+                <a href="#sobre" class="btn btn-secondary">
+                    Conheça o estúdio
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESTAQUES -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="eyebrow">EM DESTAQUE</span>
+
+                    <h2>
+                        Projetos de GBC Studios
+                    </h2>
+                </div>
+
+                <a href="jogos.html" class="see-all">
+                    Ver todos →
+                </a>
+
+            </div>
+
+
+            <div
+                class="featured-grid"
+                id="featuredGames"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOBRE -->
+
+    <section class="about-section" id="sobre">
+
+        <div class="container about-grid">
+
+            <div>
+
+                <span class="eyebrow">
+                    SOBRE A GBC
+                </span>
+
+                <h2>
+                    Um estúdio pequeno,
+                    mas com espaço para
+                    grandes ideias.
+                </h2>
+
+            </div>
+
+            <div>
+
+                <p>
+                    O Galpão Digital é um estúdio independente
+                    focado em criar jogos e aplicativos.
+                </p>
+
+                <p>
+                    A ideia é experimentar, desenvolver,
+                    testar e colocar os projetos nas mãos
+                    das pessoas o mais cedo possível.
+                </p>
+
+                <p>
+                    Sem uma grande equipe.
+                    Sem uma grande editora.
+                    Apenas código, criatividade e vontade
+                    de construir coisas.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ESTATÍSTICAS -->
+
+    <section class="stats-section">
+
+        <div class="container stats-grid">
+
+            <div class="stat">
+                <strong id="statGames">0</strong>
+                <span>Jogos</span>
+            </div>
+
+            <div class="stat">
+                <strong id="statApps">0</strong>
+                <span>Apps</span>
+            </div>
+
+            <div class="stat">
+                <strong id="statDevelopment">0</strong>
+                <span>Em desenvolvimento</span>
+            </div>
+
+            <div class="stat">
+                <strong>2026</strong>
+                <span>Fundado</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEVLOG -->
+
+    <section class="section" id="devlog">
+
+        <div class="container">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="eyebrow">
+                        DESENVOLVIMENTO
+                    </span>
+
+                    <h2>
+                        Últimas atualizações
+                    </h2>
+                </div>
+
+                <a href="#" class="see-all">
+                    Ver devlog →
+                </a>
+
+            </div>
+
+            <div id="devlogHome"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div>
+            <strong>GBC Studio</strong>
+            <p>
+                Feito com código, café e teimosia.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Início</a>
+            <a href="jogos.html">Jogos</a>
+            <a href="apps.html">Apps</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 GBC Studios
+    </div>
+
+</footer>
+
+
+<script src="catalog.js"></script>
+
+<script>
+
+    function renderHome() {
+
+        const container =
+            document.getElementById("featuredGames");
+
+        const featured =
+            GAMES.filter(game => game.featured).slice(0, 3);
+
+        container.innerHTML =
+            featured.map(game => {
+
+                return `
+                    <a
+                        href="jogo.html?id=${game.id}"
+                        class="featured-card"
+                    >
+
+                        <div
+                            class="featured-image"
+                            style="background-image:
+                            url('${game.hero}')"
+                        >
+
+                            <span class="game-status">
+                                ${STATUS_LABEL[game.status]}
+                            </span>
+
+                        </div>
+
+                        <div class="featured-info">
+
+                            <h3>
+                                ${game.title}
+                            </h3>
+
+                            <p>
+                                ${game.tagline}
+                            </p>
+
+                            <div class="game-tags">
+
+                                ${game.tags
+                                    .map(tag =>
+                                        `<span>${tag}</span>`
+                                    )
+                                    .join("")}
+
+                            </div>
+
+                        </div>
+
+                    </a>
+                `;
+
+            }).join("");
+    }
+
+
+    function renderDevlog() {
+
+        const container =
+            document.getElementById("devlogHome");
+
+        container.innerHTML =
+            DEVLOG.slice(0, 4)
+                .map(item => {
+
+                    return `
+                        <div class="devlog-row">
+
+                            <span>
+                                ${item.date}
+                            </span>
+
+                            <strong>
+                                ${item.game}
+                            </strong>
+
+                            <p>
+                                ${item.text}
+                            </p>
+
+                        </div>
+                    `;
+
+                }).join("");
+    }
+
+
+    function renderStats() {
+
+        document.getElementById("statGames")
+            .textContent =
+            GAMES.filter(
+                game => game.type === "game"
+            ).length;
+
+        document.getElementById("statApps")
+            .textContent =
+            GAMES.filter(
+                game => game.type === "app"
+            ).length;
+
+        document.getElementById("statDevelopment")
+            .textContent =
+            GAMES.filter(
+                game => game.status === "dev"
+            ).length;
+    }
+
+
+    renderHome();
+    renderDevlog();
+    renderStats();
+
+</script>
+
+</body>
+</html>
